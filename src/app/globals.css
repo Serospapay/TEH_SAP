@@ -8,7 +8,16 @@ html {
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply min-h-screen bg-gradient-to-b from-sky-50/90 via-stone-50 to-cyan-50/50 text-stone-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-sky-200/90 text-sky-950;
+  }
+
+  /* Комфортна довжина рядка для читабельності в текстових блоках */
+  .text-readable {
+    @apply max-w-[65ch];
   }
 
   a {

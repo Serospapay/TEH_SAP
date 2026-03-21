@@ -32,16 +32,16 @@ export function Header() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/75 shadow-sm backdrop-blur-md backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-stone-200/90 bg-white/85 shadow-sm backdrop-blur-md backdrop-saturate-150">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex items-baseline gap-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+          className="group flex items-baseline gap-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
         >
-          <span className="text-xl font-bold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700 sm:text-2xl">
+          <span className="text-xl font-bold tracking-tight text-stone-900 transition-colors group-hover:text-sky-900 sm:text-2xl">
             Fix
           </span>
-          <span className="text-xl font-bold tracking-tight text-indigo-600 sm:text-2xl">
+          <span className="text-xl font-bold tracking-tight text-sky-600 sm:text-2xl">
             IT
           </span>
         </Link>
@@ -62,10 +62,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 ${
                   active
-                    ? "bg-indigo-50 text-indigo-800"
-                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-sky-100 text-sky-950"
+                    : "text-stone-700 hover:bg-stone-100 hover:text-stone-900"
                 }`}
               >
                 {item.label}
@@ -76,7 +76,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 md:hidden"
+          className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-800 shadow-sm transition hover:border-stone-300 hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 md:hidden"
           aria-expanded={open ? "true" : "false"}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -93,14 +93,14 @@ export function Header() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-slate-200/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md md:hidden"
+          className="border-t border-stone-200/90 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Мобільна навігація">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="min-h-12 rounded-xl px-3 py-3 text-base font-medium text-slate-800 transition hover:bg-indigo-50 hover:text-indigo-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600"
+                className="min-h-12 rounded-lg px-3 py-3 text-base font-medium text-stone-800 transition hover:bg-sky-50 hover:text-sky-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500"
                 onClick={close}
               >
                 {item.label}

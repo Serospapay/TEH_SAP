@@ -49,6 +49,8 @@ ADMIN_SESSION_TOKEN=замініть-на-довгий-випадковий-ря
 npm run seed
 ```
 
+Поки колекція `brands` порожня, у калькуляторі не з’являться логотипи брендів — після успішного сіду має бути щонайменше кілька брендів (Apple, Samsung, Xiaomi тощо).
+
 Скрипт **очищає** відповідні колекції й записує дані знову (без дублікатів при повторних запусках).
 
 ### 3. Розробка
@@ -78,7 +80,7 @@ npm run dev
 ```
 Teh_SAP/
 ├── src/
-│   ├── app/                 # /, /diagnostics, /admin, layout, globals.css
+│   ├── app/                 # /, /diagnostics, /track, /privacy, /admin, layout, globals.css
 │   ├── actions/             # repair, diagnostic, order, auth, admin
 │   ├── components/          # Header, Footer, RepairCalculator, DiagnosticWizard…
 │   ├── lib/                 # Підключення MongoDB (кеш з’єднання)
@@ -95,7 +97,7 @@ Teh_SAP/
 
 ## Основні сутності в БД
 
-- **Brand** — бренд (назва, логотип URL, опційна іконка)
+- **Brand** — бренд (назва, логотип URL, опційна іконка). У сіді за замовчуванням **Apple**, **Samsung** (локальний **`/brand-logos/samsung.svg`**) та **Xiaomi** (логотип з Wikimedia Commons). У `getBrands` старі Wikimedia-URL для Samsung автоматично підміняються на локальний шлях. Каталог моделей у `scripts/seed.ts` орієнтований на лінійки **2022–2025** (у т.ч. iPhone 15/16, Galaxy S23–S25 Ultra, Z Flip/Fold 6, середній сегмент A55 та Xiaomi 14/15 Ultra — роки випуску за публічними анонсами OEM).
 - **DeviceModel** — модель пристрою, посилання на бренд, рік випуску
 - **RepairService** — послуга ремонту для моделі: ціна (UAH), час (хв), опційно **розгорнутий опис для клієнта**: `clientSummary`, `scopeBullets`, `priceLineItems` (орієнтовна структура суми), `exclusions`, `finePrint`
 - **DiagnosticQuestion** — дерево діагностики: `isFirst` (стартове питання), опційно `questionHint`; у **`answers`** — `nextQuestionId` або `repairServiceId`, опційно `hint` (підказка під варіантом) та `outcomeNote` (контекст для підсумку при переході до послуги)

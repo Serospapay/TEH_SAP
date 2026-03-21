@@ -168,17 +168,17 @@ export function DiagnosticWizard() {
   return (
     <section className="w-full max-w-2xl" aria-labelledby="diag-heading">
       <div className="mb-6 flex items-start gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/25">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-600 to-cyan-600 text-white shadow-md shadow-sky-600/25">
           <Stethoscope className="h-5 w-5" aria-hidden />
         </span>
         <div>
           <h2
             id="diag-heading"
-            className="text-lg font-semibold tracking-tight text-slate-900 sm:text-xl"
+            className="text-lg font-semibold tracking-tight text-stone-900 sm:text-xl"
           >
             Онлайн-діагностика
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-stone-500">
             Відповідайте на питання — підберемо послугу з прайсу та покажемо, з чого
             складається вартість
           </p>
@@ -186,17 +186,17 @@ export function DiagnosticWizard() {
       </div>
 
       {isLoading && stack.length === 0 && (
-        <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60">
+        <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-stone-200 bg-stone-50/60">
           <Loader2
-            className="h-9 w-9 animate-spin text-indigo-700/70"
+            className="h-9 w-9 animate-spin text-brand-800/70"
             aria-label="Завантаження"
           />
-          <p className="text-sm text-slate-600">Завантажуємо перше питання…</p>
+          <p className="text-sm text-stone-600">Завантажуємо перше питання…</p>
         </div>
       )}
 
       {!isLoading && stack.length === 0 && (
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-stone-600">
           Немає даних для діагностики.
         </p>
       )}
@@ -204,7 +204,7 @@ export function DiagnosticWizard() {
       {currentQuestion && !finalService && (
         <div
           key={currentQuestion.id}
-          className="transition-opacity duration-300 ease-out"
+          className="animate-fade-in transition-opacity duration-300 ease-out"
         >
           {canGoBack && (
             <div className="mb-4">
@@ -212,7 +212,7 @@ export function DiagnosticWizard() {
                 type="button"
                 onClick={goBack}
                 disabled={isLoading}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 active:bg-slate-100"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 active:bg-stone-100"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden />
                 Назад
@@ -220,18 +220,18 @@ export function DiagnosticWizard() {
             </div>
           )}
 
-          <h3 className="text-lg font-semibold leading-snug text-slate-900 sm:text-xl">
+          <h3 className="text-lg font-semibold leading-snug text-stone-900 sm:text-xl">
             {currentQuestion.questionText}
           </h3>
           {currentQuestion.questionHint ? (
-            <p className="mt-3 rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3 text-sm leading-relaxed text-slate-700">
+            <p className="mt-3 rounded-xl border border-stone-100 bg-stone-50/90 px-4 py-3 text-sm leading-relaxed text-stone-700">
               {currentQuestion.questionHint}
             </p>
           ) : null}
 
           {deadEnd && (
             <div
-              className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-relaxed text-amber-950"
+              className="mt-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-4 text-sm leading-relaxed text-stone-800"
               role="status"
             >
               <p className="font-medium">На жаль, нам потрібна детальніша діагностика.</p>
@@ -244,7 +244,7 @@ export function DiagnosticWizard() {
                 onClick={() => {
                   setDeadEnd(false);
                 }}
-                className="mt-4 w-full rounded-xl border border-amber-300 bg-white px-4 py-3 text-sm font-semibold text-amber-950 shadow-sm transition hover:bg-amber-100/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2"
+                className="mt-4 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-sm transition hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2"
               >
                 Обрати іншу відповідь
               </button>
@@ -259,7 +259,7 @@ export function DiagnosticWizard() {
                   aria-busy="true"
                   aria-live="polite"
                 >
-                  <Loader2 className="h-8 w-8 animate-spin text-indigo-800" />
+                  <Loader2 className="h-8 w-8 animate-spin text-brand-900" />
                 </div>
               )}
               <ul className="flex flex-col gap-3">
@@ -269,11 +269,11 @@ export function DiagnosticWizard() {
                       type="button"
                       disabled={isLoading}
                       onClick={() => handleAnswer(answer)}
-                      className="flex w-full flex-col items-stretch rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left text-base font-medium leading-snug text-slate-900 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/80 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+                      className="flex w-full flex-col items-stretch rounded-xl border border-stone-200 bg-white px-4 py-3.5 text-left text-base font-medium leading-snug text-stone-900 shadow-sm transition hover:border-brand-200 hover:bg-brand-50/50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
                     >
                       <span>{answer.label}</span>
                       {answer.hint ? (
-                        <span className="mt-1 text-xs font-normal leading-snug text-slate-500">
+                        <span className="mt-1 text-xs font-normal leading-snug text-stone-500">
                           {answer.hint}
                         </span>
                       ) : null}
@@ -287,12 +287,12 @@ export function DiagnosticWizard() {
       )}
 
       {finalService && (
-        <div className="transition-opacity duration-300">
+        <div className="animate-fade-in transition-opacity duration-300">
           <div className="mb-4">
             <button
               type="button"
               onClick={goBack}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 active:bg-slate-100"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 active:bg-stone-100"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Назад до питань
@@ -300,16 +300,16 @@ export function DiagnosticWizard() {
           </div>
 
           {pathOutcomeNote ? (
-            <div className="mb-5 rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/95 to-white px-5 py-4 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-800">
+            <div className="mb-5 rounded-2xl border border-brand-200/90 bg-gradient-to-br from-brand-50/95 to-white px-5 py-4 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-900">
                 Висновок за вашою гілкою відповідей
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-800">
+              <p className="mt-2 text-sm leading-relaxed text-stone-800">
                 {pathOutcomeNote}
               </p>
             </div>
           ) : (
-            <p className="mb-5 text-sm font-medium text-slate-800">
+            <p className="mb-5 text-sm font-medium text-stone-800">
               Підібрано послугу з прайсу для обраного сценарію. Нижче — детальний
               розклад вартості та обмеження.
             </p>
@@ -344,17 +344,17 @@ export function DiagnosticWizard() {
       )}
 
       {stack.length > 0 && (
-        <div className="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={resetWizard}
-            className="text-sm font-medium text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+            className="text-sm font-medium text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2"
           >
             Почати діагностику спочатку
           </button>
           <Link
             href="/"
-            className="text-center text-sm font-medium text-indigo-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 sm:text-right"
+            className="text-center text-sm font-medium text-brand-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 sm:text-right"
           >
             На головну
           </Link>

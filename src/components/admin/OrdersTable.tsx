@@ -29,12 +29,12 @@ const STATUS_LABEL: Record<OrderStatus, string> = {
 
 const BADGE: Record<OrderStatus, string> = {
   pending:
-    "border-amber-200 bg-amber-100 text-amber-900",
+    "border-stone-300 bg-stone-100 text-stone-800",
   in_progress:
-    "border-blue-200 bg-blue-100 text-blue-900",
+    "border-brand-200 bg-brand-100 text-brand-950",
   completed:
-    "border-emerald-200 bg-emerald-100 text-emerald-900",
-  cancelled: "border-red-200 bg-red-100 text-red-900",
+    "border-emerald-200/90 bg-emerald-50 text-emerald-950",
+  cancelled: "border-red-200 bg-red-50 text-red-950",
 };
 
 function formatUah(value: number): string {
@@ -137,16 +137,16 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
 
   return (
     <div className="w-full">
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-stone-200 pb-4">
         {FILTER_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setFilter(t.id)}
-            className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
+            className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 ${
               filter === t.id
-                ? "bg-indigo-600 text-white shadow"
-                : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                ? "bg-brand-950 text-white shadow"
+                : "border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-50"
             }`}
           >
             {t.label}
@@ -154,10 +154,95 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="space-y-4 md:hidden">
+        {filtered.length === 0 ? (
+          <p className="rounded-xl border border-stone-200 bg-white px-4 py-10 text-center text-sm text-stone-500">
+            Немає замовлень за цим фільтром.
+          </p>
+        ) : (
+          filtered.map((row) => {
+            const busy = updatingId === row.id || deletingId === row.id;
+            return (
+              <article
+                key={row.id}
+                className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+                  <div>
+                    <p className="text-xs text-stone-500">Дата</p>
+                    <p className="text-sm font-medium text-stone-900">
+                      {formatDate(row.createdAt)}
+                    </p>
+                  </div>
+                  <span
+                    className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${BADGE[row.status]}`}
+                  >
+                    {STATUS_LABEL[row.status]}
+                  </span>
+                </div>
+                <p className="mt-3 font-mono text-xs text-stone-800">
+                  {row.orderNumber}
+                </p>
+                <p className="mt-2 font-medium text-stone-900">{row.customerName}</p>
+                <a
+                  href={`tel:${row.customerPhone.replace(/\s/g, "")}`}
+                  className="text-sm text-brand-800 hover:underline"
+                >
+                  {row.customerPhone}
+                </a>
+                <div className="mt-3 text-sm">
+                  <p className="font-medium text-stone-900">{row.serviceName}</p>
+                  <p className="text-xs text-stone-500">{row.deviceModelName}</p>
+                  <p className="mt-1 font-semibold tabular-nums text-stone-900">
+                    {formatUah(row.priceAtMoment)}
+                  </p>
+                </div>
+                {row.customerComment ? (
+                  <p className="mt-2 line-clamp-3 text-xs text-stone-600">
+                    {row.customerComment}
+                  </p>
+                ) : null}
+                <div className="mt-4 flex flex-col gap-2">
+                  <label className="text-xs font-medium text-stone-500">
+                    Змінити статус
+                  </label>
+                  <select
+                    value={row.status}
+                    disabled={busy}
+                    onChange={(e) =>
+                      handleStatusChange(row.id, e.target.value as OrderStatus)
+                    }
+                    className="min-h-11 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800 disabled:opacity-50"
+                    aria-label={`Змінити статус для ${row.customerName}`}
+                  >
+                    {ORDER_STATUSES.map((s) => (
+                      <option key={s} value={s}>
+                        {STATUS_LABEL[s]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(row.id)}
+                    disabled={busy}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 text-sm font-medium text-red-800 hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden />
+                    Видалити
+                  </button>
+                </div>
+              </article>
+            );
+          })
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-sm md:block">
         <table className="w-full min-w-[900px] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+            <tr className="border-b border-stone-200 bg-stone-50 text-stone-600">
               <th className="whitespace-nowrap px-4 py-3 font-semibold">
                 Дата
               </th>
@@ -186,7 +271,7 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
               <tr>
                 <td
                   colSpan={7}
-                  className="px-4 py-12 text-center text-slate-500"
+                  className="px-4 py-12 text-center text-stone-500"
                 >
                   Немає замовлень за цим фільтром.
                 </td>
@@ -197,35 +282,35 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
                 return (
                   <tr
                     key={row.id}
-                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/80"
+                    className="border-b border-stone-100 last:border-0 hover:bg-stone-50/90"
                   >
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-3 text-stone-900">
                       {formatDate(row.createdAt)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-800">
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-stone-800">
                       {row.orderNumber}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900">
+                      <div className="font-medium text-stone-900">
                         {row.customerName}
                       </div>
                       <a
                         href={`tel:${row.customerPhone.replace(/\s/g, "")}`}
-                        className="text-indigo-600 hover:underline"
+                        className="text-brand-800 hover:underline"
                       >
                         {row.customerPhone}
                       </a>
                     </td>
-                    <td className="px-4 py-3 text-slate-800">
+                    <td className="px-4 py-3 text-stone-800">
                       <div className="font-medium">{row.serviceName}</div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-stone-500">
                         {row.deviceModelName}
                       </div>
-                      <div className="mt-1 font-semibold tabular-nums text-slate-900">
+                      <div className="mt-1 font-semibold tabular-nums text-stone-900">
                         {formatUah(row.priceAtMoment)}
                       </div>
                     </td>
-                    <td className="max-w-[240px] px-4 py-3 text-slate-600">
+                    <td className="max-w-[240px] px-4 py-3 text-stone-600">
                       <span className="line-clamp-3" title={row.customerComment}>
                         {row.customerComment || "—"}
                       </span>
@@ -246,7 +331,7 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
                               e.target.value as OrderStatus
                             )
                           }
-                          className="min-h-10 min-w-[140px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm text-slate-900 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="min-h-10 min-w-[140px] rounded-lg border border-stone-200 bg-white px-2 py-2 text-sm text-stone-900 shadow-sm transition focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
                           aria-label={`Змінити статус для ${row.customerName}`}
                         >
                           {ORDER_STATUSES.map((s) => (
@@ -256,7 +341,7 @@ export function OrdersTable({ initialOrders }: OrdersTableProps) {
                           ))}
                         </select>
                         {updatingId === row.id ? (
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-stone-500">
                             Збереження…
                           </span>
                         ) : null}

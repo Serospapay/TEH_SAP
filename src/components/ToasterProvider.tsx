@@ -10,14 +10,14 @@ export function ToasterProvider() {
       toastOptions={{
         duration: 4500,
         className:
-          "!bg-slate-900 !text-slate-50 !text-sm !font-medium !shadow-lg !rounded-xl !px-4 !py-3 !max-w-[min(100vw-2rem,24rem)]",
+          "!bg-sky-950 !text-sky-50 !text-sm !font-medium !shadow-lg !rounded-lg !px-4 !py-3 !max-w-[min(100vw-2rem,24rem)]",
         success: {
           duration: 4000,
-          iconTheme: { primary: "#34d399", secondary: "#0f172a" },
+          iconTheme: { primary: "#34d399", secondary: "#1a1f1e" },
         },
         error: {
           duration: 5500,
-          iconTheme: { primary: "#f87171", secondary: "#0f172a" },
+          iconTheme: { primary: "#f87171", secondary: "#1a1f1e" },
         },
       }}
     />

@@ -51,26 +51,26 @@ export function RepairServicePriceBreakdown({
 
   return (
     <div className="space-y-5 text-left">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-2 border-b border-stone-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h3 className="text-base font-semibold leading-snug text-slate-900 sm:text-lg">
+            <h3 className="text-base font-semibold leading-snug text-stone-900 sm:text-lg">
               {serviceName}
             </h3>
             {contextLabel ? (
-              <p className="mt-1 text-sm text-slate-600">{contextLabel}</p>
+              <p className="mt-1 text-sm text-stone-600">{contextLabel}</p>
             ) : null}
           </div>
           <div className="shrink-0 text-right">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
               Орієнтовна сума
             </p>
-            <p className="text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl">
+            <p className="text-2xl font-bold tabular-nums text-stone-900 sm:text-3xl">
               {formatUah(priceUah)}
             </p>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-stone-600">
               Час:{" "}
-              <span className="font-medium text-slate-900">
+              <span className="font-medium text-stone-900">
                 {formatDuration(durationMinutes)}
               </span>
             </p>
@@ -78,16 +78,16 @@ export function RepairServicePriceBreakdown({
         </div>
 
         <div className="mt-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <Info className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden />
+          <p className="flex items-center gap-2 text-sm font-semibold text-stone-900">
+            <Info className="h-4 w-4 shrink-0 text-brand-800" aria-hidden />
             {heading}
           </p>
           {clientSummary ? (
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+            <p className="mt-2 text-sm leading-relaxed text-stone-700">
               {clientSummary}
             </p>
           ) : (
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
               Вартість залежить від обраного типу запчастини та обсягу робіт; нижче —
               типовий склад ціни для цієї позиції прайсу.
             </p>
@@ -96,11 +96,11 @@ export function RepairServicePriceBreakdown({
 
         {scopeBullets.length > 0 ? (
           <div className="mt-5">
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              <ListChecks className="h-4 w-4 text-emerald-600" aria-hidden />
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-stone-500">
+              <ListChecks className="h-4 w-4 text-brand-700" aria-hidden />
               Що зазвичай входить
             </p>
-            <ul className="list-inside list-disc space-y-1.5 text-sm leading-relaxed text-slate-700 marker:text-indigo-500">
+            <ul className="list-inside list-disc space-y-1.5 text-sm leading-relaxed text-stone-700 marker:text-brand-600">
               {scopeBullets.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -110,14 +110,14 @@ export function RepairServicePriceBreakdown({
 
         {priceLineItems.length > 0 ? (
           <div className="mt-5">
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              <Scale className="h-4 w-4 text-slate-600" aria-hidden />
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-stone-500">
+              <Scale className="h-4 w-4 text-stone-500" aria-hidden />
               Орієнтовна структура суми
             </p>
-            <div className="overflow-hidden rounded-xl border border-slate-200">
+            <div className="overflow-hidden rounded-xl border border-stone-200">
               <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  <tr className="bg-stone-50 text-left text-xs font-semibold uppercase tracking-wide text-stone-600">
                     <th className="px-3 py-2">Стаття</th>
                     <th className="px-3 py-2 text-right">Сума</th>
                   </tr>
@@ -126,17 +126,17 @@ export function RepairServicePriceBreakdown({
                   {priceLineItems.map((row) => (
                     <tr
                       key={`${row.label}-${row.amountUah}`}
-                      className="border-t border-slate-100"
+                      className="border-t border-stone-100"
                     >
-                      <td className="px-3 py-2.5 text-slate-800">{row.label}</td>
-                      <td className="px-3 py-2.5 text-right font-medium tabular-nums text-slate-900">
+                      <td className="px-3 py-2.5 text-stone-800">{row.label}</td>
+                      <td className="px-3 py-2.5 text-right font-medium tabular-nums text-stone-900">
                         {formatUah(row.amountUah)}
                       </td>
                     </tr>
                   ))}
-                  <tr className="border-t border-slate-200 bg-slate-50/80 font-semibold">
-                    <td className="px-3 py-2.5 text-slate-900">У підсумку (прайс)</td>
-                    <td className="px-3 py-2.5 text-right tabular-nums text-slate-900">
+                  <tr className="border-t border-stone-200 bg-stone-50/80 font-semibold">
+                    <td className="px-3 py-2.5 text-stone-900">У підсумку (прайс)</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-stone-900">
                       {formatUah(priceUah)}
                     </td>
                   </tr>
@@ -144,7 +144,7 @@ export function RepairServicePriceBreakdown({
               </table>
             </div>
             {mismatch ? (
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-xs leading-relaxed text-stone-600">
                 Розбивка вище — навчальна: суми по рядках можуть не збігатися з
                 підсумком через округлення, акції або індивідуальний підбір
                 запчастини. Кінцева сума на сторінці — та, що вказана в прайсі (
@@ -155,11 +155,11 @@ export function RepairServicePriceBreakdown({
         ) : null}
 
         {exclusions.length > 0 ? (
-          <div className="mt-5 rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-900/90">
+          <div className="mt-5 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-stone-700">
               Зазвичай не входить у цю вартість
             </p>
-            <ul className="list-inside list-disc space-y-1 text-sm text-amber-950/90 marker:text-amber-700">
+            <ul className="list-inside list-disc space-y-1 text-sm text-stone-800 marker:text-stone-500">
               {exclusions.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -168,17 +168,17 @@ export function RepairServicePriceBreakdown({
         ) : null}
 
         {finePrint ? (
-          <div className="mt-5 flex gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm leading-relaxed text-slate-700">
+          <div className="mt-5 flex gap-3 rounded-xl border border-stone-200 bg-stone-50/80 px-4 py-3 text-sm leading-relaxed text-stone-700">
             <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-slate-500"
+              className="mt-0.5 h-5 w-5 shrink-0 text-stone-500"
               aria-hidden
             />
             <p>{finePrint}</p>
           </div>
         ) : (
-          <div className="mt-5 flex gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm leading-relaxed text-slate-700">
+          <div className="mt-5 flex gap-3 rounded-xl border border-stone-200 bg-stone-50/80 px-4 py-3 text-sm leading-relaxed text-stone-700">
             <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-slate-500"
+              className="mt-0.5 h-5 w-5 shrink-0 text-stone-500"
               aria-hidden
             />
             <p>

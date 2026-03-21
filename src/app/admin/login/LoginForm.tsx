@@ -9,7 +9,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex min-h-12 w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex min-h-12 w-full items-center justify-center rounded-lg bg-brand-950 px-4 py-3 text-sm font-semibold text-white shadow transition hover:bg-brand-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Перевірка…" : "Увійти"}
     </button>
@@ -26,18 +26,18 @@ export function LoginForm() {
     state && "ok" in state && state.ok === false ? state.error : null;
 
   return (
-    <div className="mx-auto w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
-      <h1 className="text-center text-xl font-bold text-slate-900">
+    <div className="mx-auto w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-lg sm:p-8">
+      <h1 className="text-center text-xl font-bold text-stone-900">
         Адмін-панель
       </h1>
-      <p className="mt-2 text-center text-sm text-slate-600">
+      <p className="mt-2 text-center text-sm text-stone-600">
         Введіть пароль супер-адміна
       </p>
       <form action={formAction} className="mt-8 space-y-4">
         <div>
           <label
             htmlFor="admin-password"
-            className="mb-1 block text-sm font-medium text-slate-800"
+            className="mb-1 block text-sm font-medium text-stone-800"
           >
             Пароль
           </label>
@@ -47,7 +47,7 @@ export function LoginForm() {
             type="password"
             autoComplete="current-password"
             required
-            className="min-h-12 w-full rounded-lg border border-gray-300 px-3 py-3 text-slate-900 shadow-sm transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-0"
+            className="min-h-12 w-full rounded-lg border border-stone-300 px-3 py-3 text-stone-900 shadow-sm transition focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800 focus:ring-offset-0"
             placeholder="••••••••"
           />
         </div>

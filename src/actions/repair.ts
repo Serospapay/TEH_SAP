@@ -12,6 +12,39 @@ import type {
   ServicesActionResult,
 } from "@/types/repair";
 
+const SAMSUNG_LOGO_LOCAL = "/brand-logos/samsung.svg";
+
+function humanizeMongoError(e: unknown, fallback: string): string {
+  const raw = e instanceof Error ? e.message : String(e);
+  if (
+    /ECONNREFUSED|ENOTFOUND|querySrv|MongoNetworkError|MongoServerSelectionError/i.test(
+      raw
+    )
+  ) {
+    return "Немає з'єднання з MongoDB. Запустіть сервер (наприклад localhost:27017) або перевірте MONGODB_URI.";
+  }
+  return raw.trim() !== "" ? raw : fallback;
+}
+
+/** У сіді/старих БД для Samsung був Wikimedia URL з 404 — підміняємо на локальний SVG. */
+function normalizeBrandLogoUrl(name: string, logoUrl: string): string {
+  const u = logoUrl.trim();
+  if (name.trim().toLowerCase() !== "samsung") {
+    return u;
+  }
+  if (
+    u === "" ||
+    u === SAMSUNG_LOGO_LOCAL ||
+    u.includes("upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg") ||
+    (u.includes("wikimedia.org") &&
+      u.toLowerCase().includes("samsung") &&
+      u.toLowerCase().endsWith(".svg"))
+  ) {
+    return SAMSUNG_LOGO_LOCAL;
+  }
+  return u;
+}
+
 function mapBrand(doc: {
   _id: mongoose.Types.ObjectId;
   name: string;
@@ -21,7 +54,7 @@ function mapBrand(doc: {
   return {
     id: doc._id.toString(),
     name: doc.name,
-    logoUrl: doc.logoUrl,
+    logoUrl: normalizeBrandLogoUrl(doc.name, doc.logoUrl),
     ...(doc.iconName ? { iconName: doc.iconName } : {}),
   };
 }
@@ -99,9 +132,10 @@ export async function getBrands(): Promise<BrandsActionResult> {
     );
     return { ok: true, data };
   } catch (e) {
-    const message =
-      e instanceof Error ? e.message : "Не вдалося завантажити бренди";
-    return { ok: false, message };
+    return {
+      ok: false,
+      message: humanizeMongoError(e, "Не вдалося завантажити бренди"),
+    };
   }
 }
 
@@ -128,9 +162,10 @@ export async function getModelsByBrand(
     );
     return { ok: true, data };
   } catch (e) {
-    const message =
-      e instanceof Error ? e.message : "Не вдалося завантажити моделі";
-    return { ok: false, message };
+    return {
+      ok: false,
+      message: humanizeMongoError(e, "Не вдалося завантажити моделі"),
+    };
   }
 }
 
@@ -158,8 +193,9 @@ export async function getServicesByModel(
     );
     return { ok: true, data };
   } catch (e) {
-    const message =
-      e instanceof Error ? e.message : "Не вдалося завантажити послуги";
-    return { ok: false, message };
+    return {
+      ok: false,
+      message: humanizeMongoError(e, "Не вдалося завантажити послуги"),
+    };
   }
 }

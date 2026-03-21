@@ -30,15 +30,15 @@ const tabs: { id: TabId; label: string }[] = [
 ];
 
 const th =
-  "border-b border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-600";
-const td = "border-b border-slate-100 px-3 py-3 text-sm text-slate-800";
+  "border-b border-stone-200 bg-stone-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-stone-600";
+const td = "border-b border-stone-100 px-3 py-3 text-sm text-stone-800";
 const inputClass =
-  "mt-1 w-full min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20";
-const labelClass = "block text-sm font-medium text-slate-700";
+  "mt-1 w-full min-h-11 rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm outline-none transition focus:border-brand-700 focus:ring-2 focus:ring-brand-700/25";
+const labelClass = "block text-sm font-medium text-stone-700";
 const btnPrimary =
-  "inline-flex min-h-11 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 const btnGhost =
-  "inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-10 items-center justify-center rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 const btnDanger =
   "inline-flex min-h-10 items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800 transition hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -305,7 +305,7 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-stone-200 pb-2">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -313,8 +313,8 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
             onClick={() => setTab(t.id)}
             className={
               tab === t.id
-                ? "inline-flex min-h-10 items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
-                : "inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                ? "inline-flex min-h-10 items-center rounded-lg bg-brand-950 px-4 py-2 text-sm font-semibold text-white"
+                : "inline-flex min-h-10 items-center rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50"
             }
           >
             {t.label}
@@ -327,8 +327,8 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
           <h2 id="brands-heading" className="sr-only">
             Бренди
           </h2>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <h3 className="text-base font-semibold text-slate-900">
+          <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="text-base font-semibold text-stone-900">
               Додати бренд
             </h3>
             <form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={onAddBrand}>
@@ -379,7 +379,7 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
             </form>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-sm">
             <table className="min-w-full border-collapse">
               <thead>
                 <tr>
@@ -401,7 +401,7 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
                     <tr key={b.id}>
                       <td className={`${td} font-medium`}>{b.name}</td>
                       <td className={td}>
-                        <span className="line-clamp-2 break-all text-slate-600">
+                        <span className="line-clamp-2 break-all text-stone-600">
                           {b.logoUrl}
                         </span>
                       </td>
@@ -440,12 +440,12 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
           <h2 id="models-heading" className="sr-only">
             Моделі
           </h2>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <h3 className="text-base font-semibold text-slate-900">
+          <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="text-base font-semibold text-stone-900">
               Додати модель
             </h3>
             {brandsSorted.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-600">
+              <p className="mt-3 text-sm text-stone-600">
                 Спочатку додайте хоча б один бренд у вкладці «Бренди».
               </p>
             ) : (
@@ -517,7 +517,7 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
             )}
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-sm">
             <table className="min-w-full border-collapse">
               <thead>
                 <tr>
@@ -574,12 +574,12 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
           <h2 id="services-heading" className="sr-only">
             Послуги
           </h2>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <h3 className="text-base font-semibold text-slate-900">
+          <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="text-base font-semibold text-stone-900">
               Додати послугу
             </h3>
             {modelsSorted.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-600">
+              <p className="mt-3 text-sm text-stone-600">
                 Спочатку додайте модель пристрою у вкладці «Моделі».
               </p>
             ) : (
@@ -651,75 +651,82 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
                     disabled={serviceBusy}
                   />
                 </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass} htmlFor="svc-client-summary">
-                    Короткий опис для клієнта (необов&apos;язково)
-                  </label>
-                  <textarea
-                    id="svc-client-summary"
-                    name="clientSummary"
-                    rows={2}
-                    className={inputClass}
-                    placeholder="Навіщо ця послуга і що саме робимо"
-                    disabled={serviceBusy}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass} htmlFor="svc-scope">
-                    Що входить у вартість — по рядках
-                  </label>
-                  <textarea
-                    id="svc-scope"
-                    name="scopeBulletsText"
-                    rows={4}
-                    className={inputClass}
-                    placeholder="Кожен рядок — окремий пункт списку"
-                    disabled={serviceBusy}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass} htmlFor="svc-price-lines">
-                    Розбивка суми (необов&apos;язково)
-                  </label>
-                  <textarea
-                    id="svc-price-lines"
-                    name="priceLinesText"
-                    rows={3}
-                    className={inputClass}
-                    placeholder="Наприклад: Запчастина OLED | 5200&#10;Робота та тест | 2290"
-                    disabled={serviceBusy}
-                  />
-                  <p className="mt-1 text-xs text-slate-500">
-                    Формат: «Назва | сума в ₴». Сума по рядках може орієнтовно
-                    відрізнятися від підсумку в прайсі.
-                  </p>
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass} htmlFor="svc-excl">
-                    Не входить у вартість — по рядках
-                  </label>
-                  <textarea
-                    id="svc-excl"
-                    name="exclusionsText"
-                    rows={3}
-                    className={inputClass}
-                    placeholder="Що клієнт оплачує окремо або що може знадобитися додатково"
-                    disabled={serviceBusy}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass} htmlFor="svc-fine">
-                    Застереження / гарантія (необов&apos;язково)
-                  </label>
-                  <textarea
-                    id="svc-fine"
-                    name="finePrint"
-                    rows={2}
-                    className={inputClass}
-                    placeholder="Умови гарантії, уточнення по запчастинах"
-                    disabled={serviceBusy}
-                  />
-                </div>
+                <details className="sm:col-span-2 rounded-xl border border-stone-200 bg-stone-50/60 p-4 open:bg-white">
+                  <summary className="cursor-pointer list-none text-sm font-semibold text-stone-900 [&::-webkit-details-marker]:hidden">
+                    Розширений опис для клієнта (прайс) — необов&apos;язково
+                  </summary>
+                  <div className="mt-4 space-y-4">
+                    <div>
+                      <label className={labelClass} htmlFor="svc-client-summary">
+                        Короткий опис для клієнта
+                      </label>
+                      <textarea
+                        id="svc-client-summary"
+                        name="clientSummary"
+                        rows={2}
+                        className={inputClass}
+                        placeholder="Навіщо ця послуга і що саме робимо"
+                        disabled={serviceBusy}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="svc-scope">
+                        Що входить у вартість — по рядках
+                      </label>
+                      <textarea
+                        id="svc-scope"
+                        name="scopeBulletsText"
+                        rows={4}
+                        className={inputClass}
+                        placeholder="Кожен рядок — окремий пункт списку"
+                        disabled={serviceBusy}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="svc-price-lines">
+                        Розбивка суми
+                      </label>
+                      <textarea
+                        id="svc-price-lines"
+                        name="priceLinesText"
+                        rows={3}
+                        className={inputClass}
+                        placeholder="Наприклад: Запчастина OLED | 5200&#10;Робота та тест | 2290"
+                        disabled={serviceBusy}
+                      />
+                      <p className="mt-1 text-xs text-stone-500">
+                        Формат: «Назва | сума в ₴». Сума по рядках може орієнтовно
+                        відрізнятися від підсумку в прайсі.
+                      </p>
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="svc-excl">
+                        Не входить у вартість — по рядках
+                      </label>
+                      <textarea
+                        id="svc-excl"
+                        name="exclusionsText"
+                        rows={3}
+                        className={inputClass}
+                        placeholder="Що клієнт оплачує окремо або що може знадобитися додатково"
+                        disabled={serviceBusy}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="svc-fine">
+                        Застереження / гарантія
+                      </label>
+                      <textarea
+                        id="svc-fine"
+                        name="finePrint"
+                        rows={2}
+                        className={inputClass}
+                        placeholder="Умови гарантії, уточнення по запчастинах"
+                        disabled={serviceBusy}
+                      />
+                    </div>
+                  </div>
+                </details>
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
@@ -733,7 +740,7 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
             )}
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-sm">
             <table className="min-w-full border-collapse">
               <thead>
                 <tr>
@@ -755,8 +762,8 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
                   servicesSorted.map((s) => (
                     <tr key={s.id}>
                       <td className={td}>
-                        <span className="text-slate-600">{s.brandName}</span>{" "}
-                        <span className="font-medium text-slate-900">
+                        <span className="text-stone-600">{s.brandName}</span>{" "}
+                        <span className="font-medium text-stone-900">
                           {s.modelName}
                         </span>
                       </td>
@@ -794,15 +801,15 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
 
       {editBrand ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-brand-title"
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-stone-200 bg-white p-6 shadow-xl">
             <h3
               id="edit-brand-title"
-              className="text-lg font-semibold text-slate-900"
+              className="text-lg font-semibold text-stone-900"
             >
               Редагувати бренд
             </h3>
@@ -866,15 +873,15 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
 
       {editModel ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-model-title"
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-stone-200 bg-white p-6 shadow-xl">
             <h3
               id="edit-model-title"
-              className="text-lg font-semibold text-slate-900"
+              className="text-lg font-semibold text-stone-900"
             >
               Редагувати модель
             </h3>
@@ -951,15 +958,15 @@ export function CatalogClient({ initial }: { initial: CatalogSnapshot }) {
 
       {editService ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-svc-title"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-stone-200 bg-white p-6 shadow-xl">
             <h3
               id="edit-svc-title"
-              className="text-lg font-semibold text-slate-900"
+              className="text-lg font-semibold text-stone-900"
             >
               Редагувати послугу
             </h3>

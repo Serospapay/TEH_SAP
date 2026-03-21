@@ -78,6 +78,123 @@ function mergeServiceRich(s: ServiceDef): {
   };
 }
 
+/** Типовий прайс Samsung / Xiaomi (AMOLED, USB-C) — орієнтовні суми для демо-каталогу. */
+function samsungPhoneServices(
+  displaySuffix: string,
+  p: { d: number; b: number; port: number; back: number; cam: number }
+): ServiceDef[] {
+  return [
+    {
+      name: `Заміна дисплею (${displaySuffix})`,
+      priceUah: p.d,
+      durationMinutes: 85,
+    },
+    { name: "Заміна акумулятора", priceUah: p.b, durationMinutes: 45 },
+    {
+      name: "Заміна порту зарядки (USB-C)",
+      priceUah: p.port,
+      durationMinutes: 55,
+    },
+    {
+      name: "Заміна задньої кришки / рамки",
+      priceUah: p.back,
+      durationMinutes: 70,
+    },
+    {
+      name: "Заміна модуля камери (основний)",
+      priceUah: p.cam,
+      durationMinutes: 65,
+    },
+  ];
+}
+
+/** Galaxy Z Flip — гнучкий основний екран + Cover Screen. */
+function samsungFlipServices(): ServiceDef[] {
+  return [
+    {
+      name: "Заміна основного гнучкого дисплею (flex AMOLED)",
+      priceUah: 16_900,
+      durationMinutes: 110,
+    },
+    {
+      name: "Заміна зовнішнього Cover Screen",
+      priceUah: 5_990,
+      durationMinutes: 70,
+    },
+    { name: "Заміна акумулятора", priceUah: 2_490, durationMinutes: 50 },
+    {
+      name: "Заміна порту зарядки (USB-C)",
+      priceUah: 1_890,
+      durationMinutes: 55,
+    },
+    {
+      name: "Заміна задньої панелі / скла",
+      priceUah: 3_190,
+      durationMinutes: 75,
+    },
+  ];
+}
+
+/** Galaxy Z Fold — великий внутрішній екран + зовнішній. */
+function samsungFoldServices(): ServiceDef[] {
+  return [
+    {
+      name: 'Заміна основного гнучкого дисплею (7,6" fold AMOLED)',
+      priceUah: 23_900,
+      durationMinutes: 130,
+    },
+    {
+      name: "Заміна зовнішнього Cover Screen",
+      priceUah: 5_490,
+      durationMinutes: 70,
+    },
+    { name: "Заміна акумулятора", priceUah: 2_790, durationMinutes: 55 },
+    {
+      name: "Заміна порту зарядки (USB-C)",
+      priceUah: 1_990,
+      durationMinutes: 55,
+    },
+    {
+      name: "Заміна задньої панелі / скла",
+      priceUah: 3_590,
+      durationMinutes: 85,
+    },
+  ];
+}
+
+function appleSixServiceSet(opts: {
+  port: "lightning" | "usbc";
+  displayName: string;
+  backName: string;
+  d: number;
+  b: number;
+  portPrice: number;
+  back: number;
+  cam: number;
+  diag: number;
+}): ServiceDef[] {
+  const portLabel =
+    opts.port === "lightning"
+      ? "Заміна порту зарядки (Lightning)"
+      : "Заміна порту зарядки (USB-C)";
+  return [
+    { name: opts.displayName, priceUah: opts.d, durationMinutes: 95 },
+    { name: "Заміна акумулятора", priceUah: opts.b, durationMinutes: 45 },
+    { name: portLabel, priceUah: opts.portPrice, durationMinutes: 60 },
+    { name: opts.backName, priceUah: opts.back, durationMinutes: 80 },
+    {
+      name: "Заміна основного модуля камери",
+      priceUah: opts.cam,
+      durationMinutes: 75,
+    },
+    {
+      name: "Первинна діагностика та консультація (без ремонту)",
+      priceUah: opts.diag,
+      durationMinutes: 35,
+    },
+  ];
+}
+
 type ModelDef = {
   name: string;
   releaseYear: number;
@@ -243,89 +360,271 @@ const BRANDS: BrandDef[] = [
       {
         name: "iPhone 14",
         releaseYear: 2022,
-        services: [
-          {
-            name: "Заміна дисплею (Super Retina XDR)",
-            priceUah: 8_190,
-            durationMinutes: 95,
-          },
-          {
-            name: "Заміна акумулятора",
-            priceUah: 2_690,
-            durationMinutes: 45,
-          },
-          {
-            name: "Заміна порту зарядки (Lightning)",
-            priceUah: 1_990,
-            durationMinutes: 60,
-          },
-          {
-            name: "Заміна задньої панелі",
-            priceUah: 3_590,
-            durationMinutes: 80,
-          },
-        ],
+        services: appleSixServiceSet({
+          port: "lightning",
+          displayName: "Заміна дисплею (Super Retina XDR)",
+          backName: "Заміна задньої панелі",
+          d: 8_190,
+          b: 2_690,
+          portPrice: 1_990,
+          back: 3_590,
+          cam: 4_590,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 14 Pro",
+        releaseYear: 2022,
+        services: appleSixServiceSet({
+          port: "lightning",
+          displayName: "Заміна дисплею (ProMotion OLED / Always-On)",
+          backName: "Заміна задньої панелі (нерж. сталь)",
+          d: 9_390,
+          b: 2_790,
+          portPrice: 2_090,
+          back: 4_190,
+          cam: 5_290,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 15",
+        releaseYear: 2023,
+        services: appleSixServiceSet({
+          port: "usbc",
+          displayName: "Заміна дисплею (Super Retina XDR, OLED)",
+          backName: "Заміна задньої панелі з матовим склом",
+          d: 9_090,
+          b: 2_790,
+          portPrice: 2_190,
+          back: 3_990,
+          cam: 5_090,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 15 Pro",
+        releaseYear: 2023,
+        services: appleSixServiceSet({
+          port: "usbc",
+          displayName: "Заміна дисплею (ProMotion OLED, титан)",
+          backName: "Заміна задньої панелі / титанової рамки",
+          d: 11_290,
+          b: 2_890,
+          portPrice: 2_290,
+          back: 4_590,
+          cam: 5_890,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 16",
+        releaseYear: 2024,
+        services: appleSixServiceSet({
+          port: "usbc",
+          displayName: "Заміна дисплею (Super Retina XDR, OLED)",
+          backName: "Заміна задньої панелі",
+          d: 9_590,
+          b: 2_790,
+          portPrice: 2_190,
+          back: 4_090,
+          cam: 5_290,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 16 Pro",
+        releaseYear: 2024,
+        services: appleSixServiceSet({
+          port: "usbc",
+          displayName: "Заміна дисплею (ProMotion OLED, титан Grade 5)",
+          backName: "Заміна задньої панелі / титанової рамки",
+          d: 12_690,
+          b: 2_990,
+          portPrice: 2_390,
+          back: 4_890,
+          cam: 6_390,
+          diag: 590,
+        }),
+      },
+      {
+        name: "iPhone 16 Pro Max",
+        releaseYear: 2024,
+        services: appleSixServiceSet({
+          port: "usbc",
+          displayName: "Заміна дисплею (ProMotion OLED, формат Pro Max)",
+          backName: "Заміна задньої панелі / титанової рамки",
+          d: 13_890,
+          b: 2_990,
+          portPrice: 2_390,
+          back: 5_190,
+          cam: 6_590,
+          diag: 590,
+        }),
       },
     ],
   },
   {
     key: "samsung",
     name: "Samsung",
-    logoUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
+    /** Локальний SVG: зовнішній Wikimedia-URL для цього файлу часто дає 404 */
+    logoUrl: "/brand-logos/samsung.svg",
     iconName: "Smartphone",
     models: [
       {
-        name: "Galaxy S22",
-        releaseYear: 2022,
-        services: [
-          {
-            name: "Заміна дисплею (Dynamic AMOLED 2X)",
-            priceUah: 6_890,
-            durationMinutes: 85,
-          },
-          {
-            name: "Заміна акумулятора",
-            priceUah: 2_190,
-            durationMinutes: 45,
-          },
-          {
-            name: "Заміна порту зарядки (USB-C)",
-            priceUah: 1_690,
-            durationMinutes: 55,
-          },
-          {
-            name: "Заміна задньої кришки",
-            priceUah: 2_490,
-            durationMinutes: 70,
-          },
-        ],
-      },
-      {
         name: "Galaxy S21 FE",
         releaseYear: 2022,
-        services: [
+        services: samsungPhoneServices("AMOLED 120 Hz", {
+          d: 5_990,
+          b: 2_090,
+          port: 1_590,
+          back: 2_290,
+          cam: 3_190,
+        }),
+      },
+      {
+        name: "Galaxy S22",
+        releaseYear: 2022,
+        services: samsungPhoneServices("Dynamic AMOLED 2X", {
+          d: 6_890,
+          b: 2_190,
+          port: 1_690,
+          back: 2_490,
+          cam: 3_390,
+        }),
+      },
+      {
+        name: "Galaxy S23",
+        releaseYear: 2023,
+        services: samsungPhoneServices("Dynamic AMOLED 2X", {
+          d: 7_490,
+          b: 2_290,
+          port: 1_790,
+          back: 2_990,
+          cam: 3_790,
+        }),
+      },
+      {
+        name: "Galaxy S23 Ultra",
+        releaseYear: 2023,
+        services: samsungPhoneServices("Dynamic AMOLED 2X (вигнутий край)", {
+          d: 8_990,
+          b: 2_490,
+          port: 1_890,
+          back: 3_390,
+          cam: 4_590,
+        }),
+      },
+      {
+        name: "Galaxy S24",
+        releaseYear: 2024,
+        services: samsungPhoneServices("Dynamic AMOLED 2X", {
+          d: 8_190,
+          b: 2_390,
+          port: 1_890,
+          back: 3_090,
+          cam: 4_190,
+        }),
+      },
+      {
+        name: "Galaxy S24 Ultra",
+        releaseYear: 2024,
+        services: samsungPhoneServices("Dynamic AMOLED 2X (Anti-reflective)", {
+          d: 9_790,
+          b: 2_590,
+          port: 1_990,
+          back: 3_690,
+          cam: 4_990,
+        }),
+      },
+      {
+        name: "Galaxy S25",
+        releaseYear: 2025,
+        services: samsungPhoneServices("Dynamic AMOLED 2X (M13)", {
+          d: 8_690,
+          b: 2_490,
+          port: 1_990,
+          back: 3_290,
+          cam: 4_390,
+        }),
+      },
+      {
+        name: "Galaxy S25 Ultra",
+        releaseYear: 2025,
+        services: samsungPhoneServices(
+          "Dynamic AMOLED 2X, Corning Gorilla Armor 2",
           {
-            name: "Заміна дисплею (AMOLED)",
-            priceUah: 5_990,
-            durationMinutes: 80,
-          },
-          {
-            name: "Заміна акумулятора",
-            priceUah: 2_090,
-            durationMinutes: 45,
-          },
-          {
-            name: "Заміна порту зарядки (USB-C)",
-            priceUah: 1_590,
-            durationMinutes: 55,
-          },
-          {
-            name: "Заміна модуля камери (основний)",
-            priceUah: 3_190,
-            durationMinutes: 65,
-          },
-        ],
+            d: 10_290,
+            b: 2_790,
+            port: 2_190,
+            back: 3_990,
+            cam: 5_290,
+          }
+        ),
+      },
+      {
+        name: "Galaxy Z Flip 6",
+        releaseYear: 2024,
+        services: samsungFlipServices(),
+      },
+      {
+        name: "Galaxy Z Fold 6",
+        releaseYear: 2024,
+        services: samsungFoldServices(),
+      },
+      {
+        name: "Galaxy A55 5G",
+        releaseYear: 2024,
+        services: samsungPhoneServices("Super AMOLED 120 Hz", {
+          d: 4_990,
+          b: 1_890,
+          port: 1_390,
+          back: 1_990,
+          cam: 2_790,
+        }),
+      },
+    ],
+  },
+  {
+    key: "xiaomi",
+    name: "Xiaomi",
+    /** Wikimedia Commons — векторний логотип бренду (перевірено: commons/2/29/Xiaomi_logo.svg) */
+    logoUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg",
+    iconName: "Smartphone",
+    models: [
+      {
+        name: "Redmi Note 13 Pro 5G",
+        releaseYear: 2024,
+        services: samsungPhoneServices("AMOLED 120 Hz", {
+          d: 4_490,
+          b: 1_790,
+          port: 1_290,
+          back: 1_790,
+          cam: 2_490,
+        }),
+      },
+      {
+        name: "Xiaomi 14",
+        releaseYear: 2024,
+        services: samsungPhoneServices("LTPO AMOLED", {
+          d: 7_190,
+          b: 2_190,
+          port: 1_690,
+          back: 2_790,
+          cam: 3_590,
+        }),
+      },
+      {
+        name: "Xiaomi 15 Ultra",
+        releaseYear: 2025,
+        services: samsungPhoneServices("2K LTPO AMOLED", {
+          d: 8_790,
+          b: 2_490,
+          port: 1_890,
+          back: 3_290,
+          cam: 4_790,
+        }),
       },
     ],
   },
